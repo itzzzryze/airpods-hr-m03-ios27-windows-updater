@@ -1,0 +1,37 @@
+[
+  {
+    "name": "apk",
+    "file": "HR-M03-iOS27-patch.apk",
+    "url": "https://github.com/NoRiCKaB3/hr-m03-st-ios27-patch/releases/download/v0.1.0/HR-M03-iOS27-patch.apk",
+    "size": 14889768,
+    "sha256": "a884e573ee15c407c99f5792c12d32e1d8553c4674a75f8bd610d91da2190861"
+  },
+  {
+    "name": "dex_tools",
+    "file": "dex-tools-v2.4.zip",
+    "url": "https://github.com/pxb1988/dex2jar/releases/download/v2.4/dex-tools-v2.4.zip",
+    "size": 19105975,
+    "sha256": "ee7c45eb3c1d2474a6145d8d447e651a736a22d9664b6d3d3be5a5a817dda23a"
+  },
+  {
+    "name": "java",
+    "file": "OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip",
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip",
+    "size": 49108427,
+    "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
+  },
+  {
+    "name": "stock",
+    "file": "M03_ST_V012_official.bin",
+    "url": "http://43.138.251.38/profile/upload/2025/07/07/A5G_BY_G23_M03_ST_012_20250707_L_FotaPackage_20250707182713A024.bin",
+    "size": 1055094,
+    "sha256": "c90ace5e4c4b3e56c55b87bc21e0f7b1a2f491d0ab7fe0f2295701452f1ff44f"
+  },
+  {
+    "name": "patched_firmware_both_sides",
+    "file": "M03_ST_V012_iOS27.bin",
+    "source": "assets/hrpatch/left.bin and assets/hrpatch/right.bin in pinned APK",
+    "size": 1054532,
+    "sha256": "a6c5fab0d7cadf63cd9b78528a3b016ce3c90fc79caf044ef3d28d21e9eb0508"
+  }
+]

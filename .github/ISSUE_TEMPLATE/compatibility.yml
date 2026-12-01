@@ -1,0 +1,28 @@
+name: Compatibility result
+description: Share a successful or unsuccessful hardware test.
+title: '[Compatibility] '
+body:
+  - type: input
+    id: profile
+    attributes:
+      label: Full source firmware profile
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Full target firmware profile (if update completed)
+  - type: dropdown
+    id: action
+    attributes:
+      label: Action
+      options: [Read-only status, Stock V012, Optional community patch]
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: State the updater version, Windows/adapter/iOS versions, whether pairing succeeded, both earbuds played audio, and reconnection worked. No personal identifiers or raw logs.
+    validations:
+      required: true

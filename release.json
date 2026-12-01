@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "date": "2026-12-01",
+  "experimental": true,
+  "hardware_flash_tested": false,
+  "adapter_sha256": "6626cd8ed0011589cbc3ba5e0e9f2d4393dba578bae77cd15d4ad71126dabf82",
+  "adapter_class_count": 13,
+  "sdk_class_count": 1183,
+  "sdk_class_fingerprint": "f0cbcbd261740f86e6840dbba6cf83272a60ec1a9b47b802bcb2dfd9da6d2008",
+  "source_v008": "A5G_BY_G23_M03_ST_008_20250331_L",
+  "target_v012": "A5G_BY_G23_M03_ST_012_20250707_L",
+  "sdk_fingerprint_normalization": "dex2jar-v2.4-private-hex-helper-name-salt-only",
+  "converter_identity_hash_mode": 2,
+  "converter_option_environment_isolated": true,
+  "prior_version_stock_hardware_success_reported": true,
+  "prior_version": "0.1.1"
+}

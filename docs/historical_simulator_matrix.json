@@ -1,0 +1,160 @@
+{
+  "stock-normal": {
+    "passed": true,
+    "seconds": 6.869,
+    "checks": {
+      "no_protocol_errors": true,
+      "sdk_file_unchanged": true,
+      "adapter_file_unchanged": true,
+      "java_exit_success": true,
+      "one_reboot": true,
+      "reconnected": true,
+      "both_images_exact": true,
+      "both_committed": true,
+      "both_post_reboot_states_queried": true,
+      "sdk_reboot_confirmation": true,
+      "no_failure_callback": true
+    },
+    "failures": []
+  },
+  "patched-normal": {
+    "passed": true,
+    "seconds": 7.169,
+    "checks": {
+      "no_protocol_errors": true,
+      "sdk_file_unchanged": true,
+      "adapter_file_unchanged": true,
+      "java_exit_success": true,
+      "one_reboot": true,
+      "reconnected": true,
+      "both_images_exact": true,
+      "both_committed": true,
+      "both_post_reboot_states_queried": true,
+      "sdk_reboot_confirmation": true,
+      "no_failure_callback": true
+    },
+    "failures": []
+  },
+  "stock-low-agent": {
+    "passed": true,
+    "seconds": 0.562,
+    "checks": {
+      "no_protocol_errors": true,
+      "sdk_file_unchanged": true,
+      "adapter_file_unchanged": true,
+      "java_reports_failure": true,
+      "neither_committed": true,
+      "no_success_callback": true,
+      "no_flash_erase_or_program": true
+    },
+    "failures": [
+      {
+        "event": "FAILED",
+        "detail": "stage=14 error=5 Battery is Low",
+        "elapsed_ms": 131
+      }
+    ]
+  },
+  "stock-low-partner": {
+    "passed": true,
+    "seconds": 0.402,
+    "checks": {
+      "no_protocol_errors": true,
+      "sdk_file_unchanged": true,
+      "adapter_file_unchanged": true,
+      "java_reports_failure": true,
+      "neither_committed": true,
+      "no_success_callback": true,
+      "no_flash_erase_or_program": true
+    },
+    "failures": [
+      {
+        "event": "FAILED",
+        "detail": "stage=14 error=5 Battery is Low",
+        "elapsed_ms": 81
+      }
+    ]
+  },
+  "stock-missing-partner": {
+    "passed": true,
+    "seconds": 24.373,
+    "checks": {
+      "no_protocol_errors": true,
+      "sdk_file_unchanged": true,
+      "adapter_file_unchanged": true,
+      "java_reports_failure": true,
+      "neither_committed": true,
+      "no_success_callback": true,
+      "no_flash_erase_or_program": true
+    },
+    "failures": [
+      {
+        "event": "FAILED",
+        "detail": "stage=33 error=26 Partner not found",
+        "elapsed_ms": 24088
+      }
+    ]
+  },
+  "stock-bad-integrity": {
+    "passed": true,
+    "seconds": 28.31,
+    "checks": {
+      "no_protocol_errors": true,
+      "sdk_file_unchanged": true,
+      "adapter_file_unchanged": true,
+      "java_reports_failure": true,
+      "neither_committed": true,
+      "no_success_callback": true,
+      "fault_reached": true
+    },
+    "failures": [
+      {
+        "event": "FAILED",
+        "detail": "stage=33 error=4 Response timeout",
+        "elapsed_ms": 28023
+      }
+    ]
+  },
+  "stock-disconnect-write": {
+    "passed": true,
+    "seconds": 2.007,
+    "checks": {
+      "no_protocol_errors": true,
+      "sdk_file_unchanged": true,
+      "adapter_file_unchanged": true,
+      "java_reports_failure": true,
+      "neither_committed": true,
+      "no_success_callback": true,
+      "fault_reached": true
+    },
+    "failures": [
+      {
+        "event": "FAILED",
+        "detail": "stage=0 error=8 Abnormally disconnected",
+        "elapsed_ms": 1626
+      }
+    ]
+  },
+  "stock-cancel-write": {
+    "passed": true,
+    "seconds": 2.39,
+    "checks": {
+      "no_protocol_errors": true,
+      "sdk_file_unchanged": true,
+      "adapter_file_unchanged": true,
+      "java_reports_failure": true,
+      "neither_committed": true,
+      "no_success_callback": true,
+      "cancel_callback": true,
+      "cancel_after_programming_began": true,
+      "both_stop_commands_received": true
+    },
+    "failures": [
+      {
+        "event": "FAILED",
+        "detail": "stage=33 error=9 User cancel FOTA",
+        "elapsed_ms": 1758
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+name: Firmware updater issue
+description: Report an identification, preparation or update failure without private device data.
+title: '[Bug] '
+body:
+  - type: markdown
+    attributes:
+      value: Do not include MAC addresses, serial numbers, names, keys, absolute paths or unredacted logs. Do not retry a failed flash blindly.
+  - type: input
+    id: profile
+    attributes:
+      label: Full firmware profile (VER)
+      description: Enter the complete profile, or "not received" / "not queried" if identification did not complete.
+      placeholder: A5G_BY_G23_M03_ST_008_20250331_L
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage
+      options: [Device selection, Read-only identification, Runtime preparation, Stock V012 before write, Stock V012 after write, Optional patch before write, Optional patch after write, iPhone pairing]
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Windows version, Bluetooth adapter, Python version, iOS version and updater version.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened?
+      description: Include only the exact failure stage and redacted error message. State whether the earbuds still work on Windows.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy and safety
+      options:
+        - label: I removed personal device information and did not bypass the updater checks.
+          required: true

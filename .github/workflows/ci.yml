@@ -1,0 +1,23 @@
+name: Offline tests and distribution integrity
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python-version: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify source distribution
+        run: python tools/verify_distribution.py
+      - name: Offline regression suite
+        run: python -m unittest discover -s tests -q

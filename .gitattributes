@@ -1,0 +1,3 @@
+# Preserve audited file bytes across checkouts and source ZIP downloads.
+* -text
+*.jar binary

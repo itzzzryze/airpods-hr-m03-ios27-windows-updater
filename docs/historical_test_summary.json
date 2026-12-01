@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-01",
+  "hardware_flash_tested": false,
+  "test_environment": "Linux; Java OpenJDK 21.0.13.1; simulated transport except earlier user-provided Windows read-only status result",
+  "python_tests": {
+    "passed": 62,
+    "failed": 0,
+    "settings": 11,
+    "native_bridge_loopback": 9,
+    "launcher_policy": 17,
+    "sdk_fingerprint": 12,
+    "sdk_diagnostics": 8,
+    "converter_preparation": 5,
+    "command": "python -m unittest discover -s tests -q"
+  },
+  "original_sdk_simulator_integration": {
+    "passed": 8,
+    "failed": 0,
+    "details": "historical_simulator_matrix.json",
+    "both_stock_and_patched_images_exact_for_both_roles": true,
+    "hardware_used": false,
+    "sdk_class_fingerprint": "f0cbcbd261740f86e6840dbba6cf83272a60ec1a9b47b802bcb2dfd9da6d2008"
+  },
+  "simulator_model_tests": {
+    "passed": 11,
+    "failed": 0
+  },
+  "packaged_adapter": {
+    "classes": 18,
+    "source_files": 12,
+    "original_vendor_class_bytes_included": false,
+    "sha256": "9d6f150765ae3eb1e4ac9da46123694d3acfdee4a4adb70a621593d772b85856",
+    "construct_only_zero_frames": true,
+    "loopback_regression_passed": true
+  },
+  "fresh_preparation": {
+    "passed": true,
+    "java_override_for_linux_used": true,
+    "pinned_windows_jre_archive_size_and_hash_verified": true,
+    "windows_java_executable_path_verified_in_zip": true,
+    "windows_jre_executed": false,
+    "both_firmware_validation_passed": true,
+    "all_1183_normalized_sdk_classes_equal_to_tested_build": true,
+    "converter_hash_mode": 2,
+    "expected_aggregate": "f0cbcbd261740f86e6840dbba6cf83272a60ec1a9b47b802bcb2dfd9da6d2008"
+  },
+  "packaging": {
+    "python_syntax_checked": true,
+    "windows_bat_crlf_checked": true,
+    "vendor_apk_sdk_firmware_and_jre_binaries_included": false
+  },
+  "remaining_limits": [
+    "No physical Windows firmware flash performed here",
+    "No physical V008 to V012 bootloader acceptance test",
+    "Real Bluetooth timing and interrupted-update recovery are unproven",
+    "Not every partial-resume state was simulated",
+    "iPhone pairing requires the users final real-device test"
+  ],
+  "version": "0.1.1",
+  "conversion_reproducibility": {
+    "debian_default": "ef84cb156357de6a4456b1de4f9318f40eceaf6840b82f29b4a9220fe9b4ebd3",
+    "default_after_10000_identity_hash_calls": "40389802b5a031ed6910df5c7b11c242dcb08dc473f542595de02d76645cf2dd",
+    "startup_perturbation_changed_classes": 216,
+    "fixed_mode_debian_repeated_match": true,
+    "fixed_mode_temurin_match": true,
+    "all_1183_classes_equal_across_fixed_builds": true,
+    "user_original_windows_jar_obtained": false,
+    "successful_windows_conversion_observed_here": false
+  }
+}
