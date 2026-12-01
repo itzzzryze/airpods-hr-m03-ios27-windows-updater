@@ -4,7 +4,7 @@
 
 [![Offline tests](https://github.com/itzzzryze/airpods-hr-m03-ios27-windows-updater/actions/workflows/ci.yml/badge.svg)](https://github.com/itzzzryze/airpods-hr-m03-ios27-windows-updater/actions/workflows/ci.yml) ![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-0078D4) ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB) ![Status: experimental](https://img.shields.io/badge/status-experimental-E6A23C) ![License: MIT for glue code](https://img.shields.io/badge/glue%20code-MIT-555555)
 
-[Download source ZIP](https://github.com/itzzzryze/airpods-hr-m03-ios27-windows-updater/archive/refs/heads/main.zip) · [Compatibility](#compatibility) · [Quick start](#quick-start) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Validation](docs/VALIDATION.md)
+[Releases](https://github.com/itzzzryze/airpods-hr-m03-ios27-windows-updater/releases) · [Download source ZIP](https://github.com/itzzzryze/airpods-hr-m03-ios27-windows-updater/archive/refs/heads/main.zip) · [Compatibility](#compatibility) · [Quick start](#quick-start) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Validation](docs/VALIDATION.md)
 
 > [!IMPORTANT]
 > **Try stock V012 first.** On one physically tested HR M03-ST V008 pair, the unmodified V012 firmware restored iPhone pairing on iOS 27. The community patch was not needed. If your earbuds work after the stock update, stop there.
@@ -40,7 +40,7 @@ The public v0.2.0 refactor retains the tested firmware images and update engine,
 
 ### 1. Identify your earbuds (read-only)
 
-Download the repository using **Code → Download ZIP**, then fully extract it to a new folder. Double-click `STATUS.bat`, choose your device from the Windows Bluetooth records, and read the complete firmware profile. You can also enter its Bluetooth address manually. The name is only a selection aid; firmware validation is independent.
+Download an updater ZIP from [Releases](https://github.com/itzzzryze/airpods-hr-m03-ios27-windows-updater/releases), or use **Code → Download ZIP** for the current source, then fully extract it to a new folder. Double-click `STATUS.bat`, choose your device from the Windows Bluetooth records, and read the complete firmware profile. You can also enter its Bluetooth address manually. The name is only a selection aid; firmware validation is independent.
 
 **If the reported profile does not match the compatibility table, stop. Do not rename a firmware file or modify an allowlist to force an update.**
 

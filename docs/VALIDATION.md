@@ -18,7 +18,9 @@ This is one reported end-to-end hardware result, not a population-wide compatibi
 
 The public package changes device selection, language, documentation and local file names. The original operational Java adapter class bytes and the pinned SDK/firmware inputs are unchanged. Five Java test-only class files were removed from the shipped adapter JAR; their source remains with invented fixture addresses. The JAR checksum was updated. The exact profile and battery allowlists, consent gates, lifecycle checks and settings-restore verification remain intact.
 
-The offline suite contains 76 Python unit/regression tests: the previous 62 tests, seven tests for device selection and seven tests for the publication inventory. The inventory tests use temporary Git repositories to check that additional tracked files are rejected while untracked runtime files remain local. Additional packaging checks are described in the README. GitHub Actions is configured for Windows and Linux with Python 3.10 and 3.13; its initial public run is pending.
+The offline suite contains 76 Python unit/regression tests: the previous 62 tests, seven tests for device selection and seven tests for the publication inventory. The inventory tests use temporary Git repositories to check that additional tracked files are rejected while untracked runtime files remain local. The suite passes locally. Public [GitHub Actions runs](https://github.com/itzzzryze/airpods-hr-m03-ios27-windows-updater/actions/workflows/ci.yml) report the Windows and Linux results for Python 3.10 and 3.13. The release workflow repeats this complete matrix and publishes only after all four jobs pass.
+
+The first public run exposed a Windows short-path issue in the new temporary Git test fixtures. The fixtures now resolve their paths before verification, matching the production verifier. No firmware checks were weakened to resolve that test failure.
 
 The new Windows device picker and revised public package have not been physically run on the original earbuds. The optional community patch has not been physically tested through the Windows port.
 

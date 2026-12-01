@@ -22,6 +22,8 @@ class DistributionTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name) / "source"
         self.root.mkdir()
+        # Match the production root, including Windows short-path expansion.
+        self.root = self.root.resolve()
         for name in ("adapter.jar", "release.json"):
             shutil.copyfile(distribution.ROOT / name, self.root / name)
         (self.root / "README.txt").write_text("Public distribution fixture.\n", encoding="utf-8")
@@ -39,7 +41,7 @@ class DistributionTests(unittest.TestCase):
     def initialize_git(self, *, separate=False):
         args = ["init", "--quiet"]
         if separate:
-            args.extend(["--separate-git-dir", str(Path(self.temporary.name) / "git-data")])
+            args.extend(["--separate-git-dir", str(self.root.parent / "git-data")])
         self.git(*args)
         self.git("config", "core.autocrlf", "false")
         self.git("add", "--", *self.paths, "SHA256SUMS.txt")

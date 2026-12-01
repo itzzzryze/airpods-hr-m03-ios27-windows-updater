@@ -1,0 +1,73 @@
+name: Publish verified prerelease
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - release.json
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-prerelease
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: validate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify the release inventory
+        run: python tools/verify_distribution.py
+      - name: Publish source archive without overwriting existing releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(python - <<'PY'
+          import json, re
+          from pathlib import Path
+          version = json.loads(Path('release.json').read_text())['version']
+          if not re.fullmatch(r'\d+\.\d+\.\d+', version):
+              raise SystemExit('Invalid release version')
+          print('v' + version)
+          PY
+          )
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $tag already exists; its tag and assets are left unchanged."
+            exit 0
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag"; then
+            echo "::error::Tag $tag already exists without a release. Review it manually."
+            exit 1
+          else
+            lookup_status=$?
+            if [ "$lookup_status" -ne 2 ]; then
+              echo '::error::Could not establish whether the release tag exists.'
+              exit "$lookup_status"
+            fi
+          fi
+          asset="hr-m03-ios27-windows-updater-$tag.zip"
+          git archive --format=zip --prefix=hr-m03-ios27-windows-updater/ \
+            --output="$RUNNER_TEMP/$asset" HEAD
+          (cd "$RUNNER_TEMP" && sha256sum "$asset" > "$asset.sha256")
+          gh release create "$tag" "$RUNNER_TEMP/$asset" "$RUNNER_TEMP/$asset.sha256" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "HR M03 Windows Updater $tag" --notes-file docs/RELEASE_NOTES.md
