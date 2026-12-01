@@ -80,20 +80,9 @@ For detailed read-only SDP/RFCOMM diagnostics, use `py -3 -X utf8 channel_probe.
 
 ## How it works
 
-```mermaid
-flowchart TD
-  A[Select a Bluetooth Classic device] --> B[Discover advertised RFCOMM services]
-  B --> C[Read exact HR firmware profile]
-  C --> D{Supported V008?}
-  D -->|Yes| E[Verify files, battery, settings and consent]
-  E --> F[Stock V012 via local Airoha FOTA engine]
-  F --> G[Verify both restarts, profile and settings]
-  G --> H[Test iPhone pairing]
-  D -->|Already exact V012| H
-  D -->|Other profile| X[Stop: no firmware writes]
-  H -->|Works| I[Done]
-  H -->|Still fails| J[Optional V012 community patch]
-```
+![Update flow: read the exact HR profile; unsupported profiles stop without writes. V008 installs stock V012 after checks; V012 skips the stock update. Test iPhone pairing, stop if it works, and consider the optional V012 patch only if it still fails.](docs/assets/update-flow.png)
+
+[Open the full-size diagram](docs/assets/update-flow.png) · [Editable SVG](docs/assets/update-flow.svg)
 
 The Python transport uses Windows Winsock RFCOMM with authentication and encryption. An independent Java adapter bridges the locally prepared original update engine to the Windows connection over loopback. The updater resolves SDP channels instead of assuming a fixed Bluetooth channel. See [Architecture and safeguards](docs/ARCHITECTURE.md) for the details.
 
